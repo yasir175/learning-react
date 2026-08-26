@@ -1,16 +1,56 @@
-# React + Vite
+# React State — AI Recipe Recommender
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An AI-powered recipe recommender (in the style of "Chef Claude"). Add the ingredients you have on hand, and an AI model suggests a recipe you could make with them.
 
-Currently, two official plugins are available:
+## How It Works
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Type ingredients into an input and add them to a running list.
+- Once you have at least a few ingredients, click "Get a recipe" to send the list to the AI.
+- The app calls the Groq API (`llama-3.3-70b-versatile`) with a system prompt asking for a recipe based on the given ingredients, allowing a few extra ingredients if needed.
+- The returned recipe is written in Markdown and rendered on the page with `react-markdown`.
 
-## React Compiler
+## Components
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `App.jsx` — renders `Header` and `Main`
+- `Header.jsx` — page header
+- `Main.jsx` — ingredient list state, input form, and triggers the recipe request
+- `IngredientsList.jsx` — displays the added ingredients
+- `Recipe.jsx` — renders the AI-generated recipe (Markdown)
+- `ai.js` — Groq API client and prompt logic (`getRecipeFromGroq`)
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React 19
+- Vite
+- `groq-sdk` — calls the Groq chat completions API
+- `react-markdown` — renders the AI's Markdown response
+- Oxlint for linting
+
+## Environment Variables
+
+This project calls the Groq API directly from the browser, so it needs an API key:
+
+```
+VITE_GROQ_API_KEY=your_groq_api_key_here
+```
+
+Create a `.env` file in this folder with the line above before running the app. Get a key from [Groq](https://console.groq.com/).
+
+> Note: the API key is used client-side (`dangerouslyAllowBrowser: true`), which is fine for local learning/demo purposes but not recommended for a production app, since the key would be exposed to anyone viewing the site.
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL Vite prints (usually `http://localhost:5173`).
+
+### Other scripts
+
+```bash
+npm run build     # production build
+npm run preview   # preview the production build locally
+npm run lint       # run oxlint
+```
