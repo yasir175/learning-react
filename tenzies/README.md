@@ -1,16 +1,41 @@
-# React + Vite
+# Tenzies
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A dice-rolling game built with React. Roll ten dice and try to get them all showing the same value in as few rolls as possible.
 
-Currently, two official plugins are available:
+## How It Works
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Ten dice are generated with random values on load.
+- Click "Roll" to re-roll all dice that aren't "held."
+- Click any die to hold it at its current value between rolls.
+- The game is won when all ten dice are held and show the same value — triggering a confetti celebration.
+- After winning, the "Roll" button becomes "New Game," which resets all dice.
 
-## React Compiler
+## Components
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `App.jsx` — dice state, roll logic, win detection
+- `Die.jsx` — a single die, clickable to toggle "held"
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React 19
+- Vite
+- `nanoid` — generates unique IDs for each die
+- `react-confetti` — win celebration animation
+- Oxlint for linting
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL Vite prints (usually `http://localhost:5173`).
+
+### Other scripts
+
+```bash
+npm run build     # production build
+npm run preview   # preview the production build locally
+npm run lint       # run oxlint
+```
