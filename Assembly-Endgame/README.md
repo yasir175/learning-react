@@ -1,16 +1,47 @@
-# React + Vite
+# Assembly Endgame
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A hangman-style word-guessing game built with React. Guess the hidden word one letter at a time before you run out of attempts — themed around "saving" programming languages from being wiped out.
 
-Currently, two official plugins are available:
+## How It Works
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- A random word is chosen from a word list at the start of each game.
+- Click letters on the on-screen keyboard to guess.
+- Each wrong guess "eliminates" a programming language from the list, shown via the `Languages` component.
+- A farewell message appears each time you lose a language.
+- You win by guessing the word before exhausting all attempts; you lose after 8 wrong guesses.
+- Winning triggers a confetti animation. A "New Game" button appears once the round ends.
 
-## React Compiler
+## Components
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `App.jsx` — main game logic and state (current word, guessed letters, win/loss)
+- `Header.jsx` — title/header
+- `Status.jsx` — shows the win/lose/in-progress status banner
+- `Languages.jsx` — displays the list of languages and marks them as "lost" as wrong guesses accumulate
+- `Word.jsx` — displays the word with guessed letters revealed and blanks for the rest
+- `Keyboard.jsx` — the clickable on-screen keyboard
+- `Farewell.jsx` — farewell message shown after a wrong guess
+- `words.js` / `languages.js` — data files for the word list and language list
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React 19
+- Vite
+- `react-confetti` for the win animation
+- Oxlint for linting
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL Vite prints (usually `http://localhost:5173`).
+
+### Other scripts
+
+```bash
+npm run build     # production build
+npm run preview   # preview the production build locally
+npm run lint       # run oxlint
+```
